@@ -1,10 +1,586 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#080808"><title>STARDUST // 001</title><style>
-*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;background:#080808;color:#edff00;font:14px/1.65 ui-monospace,Consolas,monospace;padding:20px}body:before{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff05 3px 4px);z-index:3}.terminal{width:min(100%,600px);border:1px solid #515900;padding:clamp(18px,5vw,36px);background:radial-gradient(ellipse at 50% 45%,#161900,#090909 70%);box-shadow:0 0 70px #dfff0010}.top,footer{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:1px;color:#a6ad64}.top{border-bottom:1px solid #515900;padding-bottom:15px}.meta{font-size:11px;color:#a6ad64;margin-top:24px;line-height:2}.center{text-align:center;padding:30px 0}.wave{height:70px;display:flex;gap:3px;align-items:center;justify-content:center;overflow:hidden}.wave i{display:block;width:3px;background:#edff00;box-shadow:0 0 7px #dfff0077;animation:pulse 1.5s ease-in-out infinite alternate}h1{font-size:clamp(19px,5vw,28px);letter-spacing:3px;line-height:1.3;margin:20px 0 8px;text-shadow:2px 0 #626b00,-1px 0 #edff0033}p{color:#a6ad64;font-size:12px}button{font:inherit;letter-spacing:2px;color:#edff00;background:#161900;border:1px solid #edff00;padding:15px 20px;cursor:pointer;margin-top:18px;min-height:48px}button:hover,button:focus-visible{background:#333900;outline:2px solid #edff00;outline-offset:3px}button:disabled{opacity:.6;cursor:wait}progress{width:100%;height:8px;accent-color:#edff00;margin-top:20px}video{display:block;width:100%;max-height:65svh;background:#000;border:1px solid #515900;margin-top:20px}footer{border-top:1px solid #515900;padding-top:15px}[hidden]{display:none!important}@keyframes pulse{from{transform:scaleY(.55);opacity:.45}to{transform:scaleY(1);opacity:1}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>STARDUST // 001</title>
 
-.modules{border-top:1px solid #515900;padding:18px 0 24px}.module-label{font-size:10px;letter-spacing:1px;color:#a6ad64;margin-bottom:12px}.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.module-grid button{margin:0;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;letter-spacing:1px}.module-grid svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.6}.module-grid small{font-size:10px;color:#a6ad64}.egg-panel{margin-top:14px;border:1px solid #edff00;background:#111200;padding:16px}.egg-panel h2{font-size:18px;line-height:1.5}.egg-panel .close{display:block;margin:12px 0 0 auto;padding:6px 12px;min-height:44px;font-size:11px}.netflix-screen{display:block;width:160px;max-width:100%;margin:12px auto}.stats{line-height:2;font-size:12px}.yap{text-align:center;border-top:1px solid #515900;margin-top:12px;padding-top:12px}.yap button{background:#edff00;color:#080808;margin:4px 0 0;width:100%;letter-spacing:1px}.yap p{color:#edff00}
-</style></head><body><main class="terminal"><header class="top"><span>STARDUST // SYS.01</span><span>● ONLINE</span></header><div class="meta">OBJECT_ID: MUONIONALUSTA<br>ORIGIN: EXTRATERRESTRIAL<br>EST. AGE: 4.5 × 10⁹ YEARS<br>CARRIER: 13.56 MHz<br>TRANSMISSION: 001</div><section class="center"><div class="wave" id="wave" aria-hidden="true"></div><h1 id="status" aria-live="polite">SIGNAL DETECTED</h1><p id="message">One encrypted transmission available.</p><button id="decode">▷ DECODE SIGNAL</button><progress id="progress" max="100" value="0" hidden aria-label="Decoding progress"></progress><div id="payload" hidden><video id="video" controls playsinline preload="none"><source src="transmission.mp4" type="video/mp4">Your browser does not support video playback.</video><p>TRANSMISSION_001 // RECOVERED</p><p id="error" hidden>Video unavailable. Check that transmission.mp4 is present.</p></div></section><section class="modules" aria-label="Additional modules"><div class="module-label">ADDITIONAL MODULES // 02</div><div class="module-grid"><button id="houseButton" aria-controls="housePanel" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 16 4 29 15 M7 12V28H25V12 M13 28V19H19V28" stroke-linejoin="round"/></svg>LOCATION<small>[ ACCESS ]</small></button><button id="netflixButton" aria-controls="netflixPanel" aria-expanded="false"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="2"/><path d="M16 25V29 M10 29H22 M10 2L16 7 22 2"/></svg>NETFLIX<small>[ ACCESS ]</small></button></div><div class="egg-panel" id="housePanel" hidden><div class="module-label">ERROR // UNKNOWN LOCATION</div><h2>Mode, kieno mes hatoj?</h2><button class="close" data-close="house">[ CLOSE ]</button></div><div class="egg-panel" id="netflixPanel" hidden><div class="module-label">NETFLIX // YAPPING MODE</div><svg class="netflix-screen" viewBox="0 0 220 110" aria-hidden="true"><rect x="10" y="5" width="200" height="90" rx="4" fill="#050505" stroke="#edff00"/><text x="110" y="70" text-anchor="middle" fill="#e50914" font-size="65" font-weight="bold">N</text><path d="M110 95V104 M80 105H140" stroke="#edff00" stroke-width="2"/></svg><div class="stats">ADS PLAYED: 147<br>MOVIES WATCHED: 0<br>HOURS SPENT YAPPING: ???</div><div class="yap"><h2>Are you still talking?</h2><button id="yapButton">YES, OBVIOUSLY</button><p id="yapResult" role="status" hidden>Yapping session extended indefinitely.</p></div><button class="close" data-close="netflix">[ CLOSE ]</button></div></section><footer><span>SECURE CHANNEL // 001</span><span id="footer">AWAITING INPUT_</span></footer></main><script>
-const $=id=>document.getElementById(id);for(let i=0;i<48;i++){const bar=document.createElement('i');bar.style.height=(6+Math.abs(Math.sin(i*1.72)*Math.cos(i*.19))*58)+'px';bar.style.animationDelay=(-i*.073)+'s';$('wave').append(bar)}$('decode').addEventListener('click',()=>{$('decode').disabled=true;$('decode').textContent='DECRYPTING...';$('status').textContent='DECODING SIGNAL';$('message').textContent='Recovering transmission data...';$('progress').hidden=false;$('footer').textContent='PROCESSING_';let p=0;const timer=setInterval(()=>{p=Math.min(100,p+5);$('progress').value=p;if(p===100){clearInterval(timer);$('decode').hidden=true;$('progress').hidden=true;$('status').textContent='ACCESS GRANTED';$('message').textContent='hi friend!';$('payload').hidden=false;$('footer').textContent='SIGNAL RECOVERED_';$('video').load()}},95)});$('video').addEventListener('error',()=>{$('error').hidden=false},true);
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:grid;place-items:center;background:#080808;color:#edff00;font:14px/1.65 ui-monospace,Consolas,monospace;padding:20px}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,#ffffff05 3px 4px);z-index:3}
+.terminal{width:min(100%,600px);border:1px solid #515900;padding:clamp(18px,5vw,36px);background:radial-gradient(ellipse at 50% 45%,#161900,#090909 70%);box-shadow:0 0 70px #dfff0010}
+.top,footer{display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:1px;color:#a6ad64}
+.top{border-bottom:1px solid #515900;padding-bottom:15px}
+.meta{font-size:11px;color:#a6ad64;margin-top:24px;line-height:2}
+.center{text-align:center;padding:30px 0}
+.wave{height:70px;display:flex;gap:3px;align-items:center;justify-content:center;overflow:hidden}
+.wave i{display:block;width:3px;background:#edff00;box-shadow:0 0 7px #dfff0077;animation:pulse 1.5s ease-in-out infinite alternate}
+h1{font-size:clamp(19px,5vw,28px);letter-spacing:3px;line-height:1.3;margin:20px 0 8px;text-shadow:2px 0 #626b00,-1px 0 #edff0033}
+p{color:#a6ad64;font-size:12px}
+button{font:inherit;letter-spacing:2px;color:#edff00;background:#161900;border:1px solid #edff00;padding:15px 20px;cursor:pointer;margin-top:18px;min-height:48px}
+button:hover,button:focus-visible{background:#333900;outline:2px solid #edff00;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+progress{width:100%;height:8px;accent-color:#edff00;margin-top:20px}
+video{display:block;width:100%;max-height:65svh;background:#000;border:1px solid #515900;margin-top:20px}
+footer{border-top:1px solid #515900;padding-top:15px}
+[hidden]{display:none!important}
+@keyframes pulse{from{transform:scaleY(.55);opacity:.45}to{transform:scaleY(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 
-function showEgg(name){for(const key of ['house','netflix']){const open=key===name;$(key+'Panel').hidden=!open;$(key+'Button').setAttribute('aria-expanded',String(open));}}for(const key of ['house','netflix']){$(key+'Button').addEventListener('click',()=>showEgg($(key+'Panel').hidden?key:''));}document.querySelectorAll('[data-close]').forEach(button=>button.addEventListener('click',()=>{showEgg('');$(button.dataset.close+'Button').focus();}));$('yapButton').addEventListener('click',()=>{$('yapResult').hidden=false;});
-</script></body></html>
+.modules{border-top:1px solid #515900;padding:18px 0 24px}
+.module-label{font-size:10px;letter-spacing:1px;color:#a6ad64;margin-bottom:12px}
+.module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.module-grid button{margin:0;padding:16px 8px;display:flex;flex-direction:column;align-items:center;gap:8px;letter-spacing:1px}
+.module-grid svg{width:36px;height:36px;stroke:currentColor;fill:none;stroke-width:1.6}
+.module-grid small{font-size:10px;color:#a6ad64}
+.egg-panel{margin-top:14px;border:1px solid #edff00;background:#111200;padding:16px}
+.egg-panel h2{font-size:18px;line-height:1.5}
+.egg-panel .close{display:block;margin:12px 0 0 auto;padding:6px 12px;min-height:44px;font-size:11px}
+.netflix-screen{display:block;width:160px;max-width:100%;margin:12px auto}
+.stats{line-height:2;font-size:12px}
+.yap{text-align:center;border-top:1px solid #515900;margin-top:12px;padding-top:12px}
+.yap button{background:#edff00;color:#080808;margin:4px 0 0;width:100%;letter-spacing:1px}
+.yap p{color:#edff00}
+
+/* MEMORY ARCHIVE */
+
+.archive-grid{
+display:grid;
+grid-template-columns:1fr;
+gap:10px;
+margin-top:18px;
+}
+
+.archive-grid button{
+display:flex;
+align-items:center;
+gap:14px;
+text-align:left;
+margin:0;
+padding:14px;
+letter-spacing:1px;
+}
+
+.archive-grid svg{
+width:30px;
+height:30px;
+flex-shrink:0;
+stroke:currentColor;
+fill:none;
+stroke-width:1.6;
+stroke-linecap:round;
+stroke-linejoin:round;
+}
+
+.archive-grid small{
+display:block;
+font-size:10px;
+color:#a6ad64;
+letter-spacing:0;
+}
+
+.arrow{margin-left:auto}
+
+.memory-field{margin:16px 0}
+.field-label{
+display:block;
+font-size:10px;
+letter-spacing:1px;
+color:#a6ad64;
+}
+.field-value{font-size:15px;color:#edff00}
+
+.memory-photo{
+display:block;
+width:100%;
+max-height:450px;
+object-fit:contain;
+border:1px solid #515900;
+background:#080808;
+margin-top:8px;
+cursor:zoom-in;
+}
+
+.photo-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:10px;
+margin-top:18px;
+}
+
+.photo-grid .memory-photo{
+height:220px;
+object-fit:cover;
+}
+
+.photo-caption{
+font-size:9px;
+letter-spacing:1px;
+color:#a6ad64;
+margin:6px 0 12px;
+}
+
+.memory-note{
+border-top:1px solid #515900;
+padding-top:12px;
+margin-top:18px;
+font-size:11px;
+color:#edff00;
+}
+
+.meter{
+height:7px;
+background:#303500;
+margin-top:8px;
+}
+.meter-fill{
+width:100%;
+height:100%;
+background:#edff00;
+box-shadow:0 0 10px #edff0055;
+}
+
+.lightbox{
+position:fixed;
+inset:0;
+z-index:10;
+background:#000e;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+}
+.lightbox img{
+max-width:100%;
+max-height:85svh;
+object-fit:contain;
+border:1px solid #edff00;
+}
+.lightbox button{
+position:absolute;
+top:10px;
+right:15px;
+margin:0;
+background:#080808;
+}
+</style>
+</head>
+
+<body>
+<main class="terminal">
+
+<header class="top">
+<span>STARDUST // SYS.01</span>
+<span>● ONLINE</span>
+</header>
+
+<div class="meta">
+OBJECT_ID: MUONIONALUSTA<br>
+ORIGIN: EXTRATERRESTRIAL<br>
+EST. AGE: 4.5 × 10⁹ YEARS<br>
+CARRIER: 13.56 MHz<br>
+TRANSMISSION: 001
+</div>
+
+<section class="center">
+<div class="wave" id="wave" aria-hidden="true"></div>
+<h1 id="status" aria-live="polite">SIGNAL DETECTED</h1>
+<p id="message">One encrypted transmission available.</p>
+<button id="decode">▷ DECODE SIGNAL</button>
+<progress id="progress" max="100" value="0" hidden aria-label="Decoding progress"></progress>
+
+<div id="payload" hidden>
+<video id="video" controls playsinline preload="none">
+<source src="transmission.mp4" type="video/mp4">
+Your browser does not support video playback.
+</video>
+<p>TRANSMISSION_001 // RECOVERED</p>
+<p id="error" hidden>Video unavailable. Check that transmission.mp4 is present.</p>
+</div>
+</section>
+
+<section class="modules" aria-label="Additional modules">
+
+<div class="module-label">ADDITIONAL MODULES // 05</div>
+
+<div class="module-grid">
+
+<button id="houseButton" aria-controls="housePanel" aria-expanded="false">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M3 15 16 4 29 15 M7 12V28H25V12 M13 28V19H19V28" stroke-linejoin="round"/>
+</svg>
+LOCATION
+<small>[ ACCESS ]</small>
+</button>
+
+<button id="netflixButton" aria-controls="netflixPanel" aria-expanded="false">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<rect x="3" y="7" width="26" height="18" rx="2"/>
+<path d="M16 25V29 M10 29H22 M10 2L16 7 22 2"/>
+</svg>
+NETFLIX
+<small>[ ACCESS ]</small>
+</button>
+
+</div>
+
+<div class="egg-panel" id="housePanel" hidden>
+<div class="module-label">ERROR // UNKNOWN LOCATION</div>
+<h2>Mode, kieno mes hatoj?</h2>
+<button class="close" data-close="house">[ CLOSE ]</button>
+</div>
+
+<div class="egg-panel" id="netflixPanel" hidden>
+<div class="module-label">NETFLIX // YAPPING MODE</div>
+
+<svg class="netflix-screen" viewBox="0 0 220 110" aria-hidden="true">
+<rect x="10" y="5" width="200" height="90" rx="4" fill="#050505" stroke="#edff00"/>
+<text x="110" y="70" text-anchor="middle" fill="#e50914" font-size="65" font-weight="bold">N</text>
+<path d="M110 95V104 M80 105H140" stroke="#edff00" stroke-width="2"/>
+</svg>
+
+<div class="stats">
+ADS PLAYED: 147<br>
+MOVIES WATCHED: 0<br>
+HOURS SPENT YAPPING: ???
+</div>
+
+<div class="yap">
+<h2>Are you still talking?</h2>
+<button id="yapButton">YES, OBVIOUSLY</button>
+<p id="yapResult" role="status" hidden>Yapping session extended indefinitely.</p>
+</div>
+
+<button class="close" data-close="netflix">[ CLOSE ]</button>
+</div>
+
+<!-- NEW MEMORY ARCHIVE -->
+
+<div class="module-label" style="margin-top:26px">
+STARDUST // MEMORY ARCHIVE
+</div>
+
+<div class="archive-grid">
+
+<button id="originButton" aria-controls="originPanel" aria-expanded="false">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<circle cx="16" cy="16" r="12"/>
+<path d="M16 8V16L22 20"/>
+</svg>
+<span>ORIGIN POINT
+<small>001 // TIMESTAMP</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+</div>
+
+<!-- ORIGIN POINT -->
+
+<div class="egg-panel" id="originPanel" hidden>
+
+<div class="module-label">ORIGIN POINT // 001</div>
+
+<h2>Friendship patch v2.0</h2>
+
+<div class="memory-field">
+<span class="field-label">PREVIOUS STATUS</span>
+<span class="field-value">hi friend</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">NEW STATUS</span>
+<span class="field-value">hi boyfriend 🥺</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">INSTALLATION</span>
+<span class="field-value">successful and very gay</span>
+</div>
+
+<a href="origin.jpg" class="photo-link">
+<img class="memory-photo" src="origin.jpg" alt="Original relationship timestamp screenshot" loading="lazy">
+</a>
+
+<div class="photo-caption">
+ORIGINAL TIMESTAMP // EVIDENCE_001
+</div>
+
+<div class="memory-note">
+✓ PATCH SUCCESSFULLY INSTALLED
+</div>
+
+<button class="close" data-close="origin">[ CLOSE ]</button>
+
+</div>
+
+<div class="archive-grid">
+
+<button id="iceButton" aria-controls="icePanel" aria-expanded="false">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M16 2V30 M4 9L28 23 M4 23L28 9 M11 5L16 10L21 5 M11 27L16 22L21 27 M4 15L10 13L9 6 M23 26L22 19L28 17 M4 17L10 19L9 26 M23 6L22 13L28 15"/>
+</svg>
+<span>MEMORY BANK
+<small>002 // VISUAL LOGS</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+</div>
+
+<!-- ICE SKATING -->
+
+<div class="egg-panel" id="icePanel" hidden>
+
+<div class="module-label">MEMORY BANK // 002</div>
+
+<h2>Ice skating.exe</h2>
+
+<div class="memory-field">
+<span class="field-label">COORDINATION</span>
+<span class="field-value">questionable</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">SOBRIETY</span>
+<span class="field-value">404 not found</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">WHOLESOMENESS</span>
+<div class="meter">
+<div class="meter-fill"></div>
+</div>
+<div style="text-align:right;font-size:12px">100%</div>
+</div>
+
+<div class="memory-field">
+<span class="field-label">GAY LEVELS</span>
+<span class="field-value">critically high</span>
+</div>
+
+<div class="photo-grid">
+
+<div>
+<a href="ice1.jpg" class="photo-link">
+<img class="memory-photo" src="ice1.jpg" alt="Ice skating memory one" loading="lazy">
+</a>
+<div class="photo-caption">MEMORY_001</div>
+</div>
+
+<div>
+<a href="ice2.jpg" class="photo-link">
+<img class="memory-photo" src="ice2.jpg" alt="Ice skating memory two" loading="lazy">
+</a>
+<div class="photo-caption">MEMORY_002</div>
+</div>
+
+</div>
+
+<div class="memory-note">
+WARNING: ALCOHOL MAY HAVE IMPROVED PERCEIVED SKATING ABILITIES.
+</div>
+
+<p>Memory permanently saved ♡</p>
+
+<button class="close" data-close="ice">[ CLOSE ]</button>
+
+</div>
+
+<div class="archive-grid">
+
+<button id="barcelonaButton" aria-controls="barcelonaPanel" aria-expanded="false">
+<svg viewBox="0 0 32 32" aria-hidden="true">
+<path d="M9 3H23L25 12C26 19 6 19 7 12L9 3Z M16 17V28 M10 28H22 M8 10H24"/>
+</svg>
+<span>CLASSIFIED FILES
+<small>003 // QUESTIONABLE ACTIVITIES</small>
+</span>
+<span class="arrow">›</span>
+</button>
+
+</div>
+
+<!-- BARCELONA INCIDENT -->
+
+<div class="egg-panel" id="barcelonaPanel" hidden>
+
+<div class="module-label">CLASSIFIED FILES // 003</div>
+
+<h2>Barcelona incident.exe</h2>
+
+<div class="memory-field">
+<span class="field-label">LOCATION</span>
+<span class="field-value">Barcelona, Spain</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">TIME</span>
+<span class="field-value">Saturday morning</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">SHIRT</span>
+<span class="field-value">not detected</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">WINE</span>
+<span class="field-value">detected</span>
+</div>
+
+<div class="memory-field">
+<span class="field-label">SUBJECT CLASSIFICATION</span>
+<span class="field-value" style="font-size:22px;font-weight:bold">pure asilas</span>
+</div>
+
+<a href="barcelona.jpg" class="photo-link">
+<img class="memory-photo" src="barcelona.jpg" alt="Barcelona incident photographic evidence" loading="lazy">
+</a>
+
+<div class="photo-caption">
+PHOTOGRAPHIC EVIDENCE // 001
+</div>
+
+<div class="memory-note">
+INCIDENT STATUS: NO REGRETS.
+</div>
+
+<p>Further investigation deemed unnecessary.</p>
+
+<button class="close" data-close="barcelona">[ CLOSE ]</button>
+
+</div>
+
+<p style="font-size:10px;letter-spacing:1px;margin-top:24px">
+ARCHIVE STATUS: ONGOING...
+</p>
+
+</section>
+
+<footer>
+<span>SECURE CHANNEL // 001</span>
+<span id="footer">AWAITING INPUT_</span>
+</footer>
+
+</main>
+
+<!-- FULL SIZE PHOTO VIEWER -->
+
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Full size photo" hidden>
+<button id="closeLightbox">[ CLOSE ]</button>
+<img id="lightboxImage" alt="">
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+for(let i=0;i<48;i++){
+const bar=document.createElement('i');
+bar.style.height=(6+Math.abs(Math.sin(i*1.72)*Math.cos(i*.19))*58)+'px';
+bar.style.animationDelay=(-i*.073)+'s';
+$('wave').append(bar);
+}
+
+$('decode').addEventListener('click',()=>{
+$('decode').disabled=true;
+$('decode').textContent='DECRYPTING...';
+$('status').textContent='DECODING SIGNAL';
+$('message').textContent='Recovering transmission data...';
+$('progress').hidden=false;
+$('footer').textContent='PROCESSING_';
+
+let p=0;
+
+const timer=setInterval(()=>{
+p=Math.min(100,p+5);
+$('progress').value=p;
+
+if(p===100){
+clearInterval(timer);
+$('decode').hidden=true;
+$('progress').hidden=true;
+$('status').textContent='ACCESS GRANTED';
+$('message').textContent='hi friend!';
+$('payload').hidden=false;
+$('footer').textContent='SIGNAL RECOVERED_';
+$('video').load();
+}
+},95);
+});
+
+$('video').addEventListener('error',()=>{
+$('error').hidden=false;
+},true);
+
+/* INTERACTIVE MODULES */
+
+const modules=['house','netflix','origin','ice','barcelona'];
+
+function showEgg(name){
+for(const key of modules){
+const open=key===name;
+$(key+'Panel').hidden=!open;
+$(key+'Button').setAttribute('aria-expanded',String(open));
+}
+}
+
+for(const key of modules){
+$(key+'Button').addEventListener('click',()=>{
+showEgg($(key+'Panel').hidden?key:'');
+});
+}
+
+document.querySelectorAll('[data-close]').forEach(button=>{
+button.addEventListener('click',()=>{
+showEgg('');
+$(button.dataset.close+'Button').focus();
+});
+});
+
+$('yapButton').addEventListener('click',()=>{
+$('yapResult').hidden=false;
+});
+
+/* PHOTO VIEWER */
+
+let previousFocus=null;
+
+document.querySelectorAll('.photo-link').forEach(link=>{
+link.addEventListener('click',event=>{
+event.preventDefault();
+previousFocus=link;
+$('lightboxImage').src=link.href;
+$('lightboxImage').alt=link.querySelector('img').alt;
+$('lightbox').hidden=false;
+document.body.style.overflow='hidden';
+$('closeLightbox').focus();
+});
+});
+
+function closePhoto(){
+$('lightbox').hidden=true;
+$('lightboxImage').removeAttribute('src');
+document.body.style.overflow='';
+if(previousFocus)previousFocus.focus();
+}
+
+$('closeLightbox').addEventListener('click',closePhoto);
+
+$('lightbox').addEventListener('click',event=>{
+if(event.target===$('lightbox'))closePhoto();
+});
+
+document.addEventListener('keydown',event=>{
+if(event.key==='Escape'&&!$('lightbox').hidden)closePhoto();
+if(event.key==='Tab'&&!$('lightbox').hidden){
+event.preventDefault();
+$('closeLightbox').focus();
+}
+});
+</script>
+
+</body>
+</html>
